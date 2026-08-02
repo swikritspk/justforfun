@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Allows emojis and special characters -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Let's Plan Our Date 💕</title>
+
+
+    <!-- =====================================================
+         EXTERNAL CSS
+         =====================================================
+
+         Your styling will be written in style.css.
+    -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         MAIN DATE PLANNING CONTAINER
+         ===================================================== -->
+
+    <main class="date-planning-container">
+
+
+        <!-- =================================================
+             CUTE GIF
+             =================================================
+
+             Replace this with your own cute GIF later.
+
+             Example:
+
+             src="gifs/cute-date.gif"
+        -->
+
+        <div class="gif-container">
+
+            <img
+                src="YOUR_PLANNING_GIF_HERE.gif"
+                alt="Cute date planning GIF"
+                class="cute-gif"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             HEADING
+             ================================================= -->
+
+        <h1>
+            Okay... Let's Plan Our Little Date! 💕
+        </h1>
+
+        <p class="message">
+            Now you get to decide when and where we're going. 🥰
+        </p>
+
+
+        <!-- =================================================
+             DATE SELECTION
+             ================================================= -->
+
+        <div class="date-section">
+
+            <label for="date">
+                📅 Pick a day:
+            </label>
+
+            <br><br>
+
+            <input
+                type="date"
+                id="date"
+                name="date"
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <!-- =================================================
+             TIME SELECTION
+             ================================================= -->
+
+        <div class="time-section">
+
+            <label for="time">
+                ⏰ What time should we meet?
+            </label>
+
+            <br><br>
+
+            <input
+                type="time"
+                id="time"
+                name="time"
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <!-- =================================================
+             LOCATION
+             ================================================= -->
+
+        <div class="location-section">
+
+            <label for="location">
+                📍 Where should we meet?
+            </label>
+
+            <br><br>
+
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Pick a place you like..."
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <!-- =================================================
+             SOMETHING ELSE SHE'D LIKE TO DO
+             ================================================= -->
+
+        <div class="extra-activity-section">
+
+            <label for="extra-activity">
+                🌸 Anything else you'd like to do?
+            </label>
+
+            <br><br>
+
+            <input
+                type="text"
+                id="extra-activity"
+                name="extra-activity"
+                placeholder="Tell me your idea..."
+            >
+
+        </div>
+
+
+        <br>
+
+
+        <!-- =================================================
+             SMALL CHAT BOX
+             =================================================
+
+             The <textarea> element creates a box where
+             she can type a longer message.
+
+             For example:
+
+             "I really want to eat ice cream!"
+             "Don't forget to bring me flowers 👀"
+             "I'm excited! ❤️"
+        -->
+
+        <div class="chat-section">
+
+            <label for="message">
+                💌 Anything you want to tell me?
+            </label>
+
+            <br><br>
+
+            <textarea
+                id="message"
+                name="message"
+                rows="4"
+                cols="40"
+                placeholder="Write me a little message... 💕"
+            ></textarea>
+
+        </div>
+
+
+        <br>
+
+
+        <!-- =================================================
+             FINAL CONFIRMATION
+             =================================================
+
+             Again, we're using an <a> tag.
+
+             href="forth.html"
+
+             means:
+
+             "When she clicks this link,
+             open forth.html."
+
+             So our navigation is now:
+
+             index.html
+                  ↓
+                Yes ❤️
+                  ↓
+             second.html
+                  ↓
+             Confirm 💕
+                  ↓
+             third.html
+                  ↓
+             Date Confirmed 💗
+                  ↓
+             forth.html
+        -->
+
+        <div class="confirm-container">
+
+            <a
+                href="forth.html"
+                class="confirm-button"
+            >
+                It's a Date! 💕
+            </a>
+
+        </div>
+
+
+        <!-- =================================================
+             LITTLE ROMANTIC MESSAGE
+             ================================================= -->
+
+        <p class="tiny-message">
+
+            Whatever you choose,
+            I'm just happy it's with you. ❤️
+
+        </p>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         EXTERNAL JAVASCRIPT
+         =====================================================
+
+         Your script.js is connected here.
+
+         Later, JavaScript can be used to:
+         
+         - Check whether a date was selected
+         - Check whether a time was selected
+         - Store her choices
+         - Send the choices to forth.html
+         - Add cute animations
+         - Make hearts float around the screen
+    -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

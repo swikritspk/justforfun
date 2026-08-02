@@ -1,5 +1,43 @@
-#page2,
-#page3,
-#page4 {
-    display: none;
+/* =====================================================
+   CENTER THE WHOLE VALENTINE CONTENT
+   ===================================================== */
+
+body {
+    /* Remove the browser's default margin */
+    margin: 0;
+
+    /* Make the body occupy the entire screen */
+    min-height: 100vh;
+
+    /* Use Flexbox to position the content */
+    display: flex;
+
+    /* Center horizontally */
+    justify-content: center;
+
+    /* Center vertically */
+    align-items: center;
+}
+
+
+/* =====================================================
+   VALENTINE CONTAINER
+   ===================================================== */
+
+.valentine-container {
+
+    /* Center the text inside the container */
+    text-align: center;
+
+}
+#noMessage {
+    margin-top: 10px;
+    font-size: 18px;
+    text-align: center;
+}
+#yesBtn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
 }

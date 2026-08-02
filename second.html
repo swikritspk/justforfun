@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Allows emojis and special characters -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the page responsive on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Date 💕</title>
+
+    <!-- =====================================================
+         EXTERNAL CSS
+         We are using the same style.css file.
+         ===================================================== -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         MAIN DATE CONTAINER
+         CSS will later center and style everything.
+         ===================================================== -->
+
+    <main class="date-container">
+
+
+        <!-- =================================================
+             CUTE GIF SECTION
+             Replace the GIF path with your actual GIF.
+
+             Example:
+
+             <img src="gifs/date.gif" ...>
+             ================================================= -->
+
+        <div class="gif-container">
+
+            <img
+                src="YOUR_DATE_GIF_HERE.gif"
+                alt="Cute date GIF"
+                class="cute-gif"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             CUTE HEADING
+             ================================================= -->
+
+        <h1>
+            Sooo... What Should We Do On Our Date? 💕
+        </h1>
+
+
+        <p class="message">
+            You get to choose our little adventure! 🥰
+        </p>
+
+        <p class="message">
+            Pick one... or pick as many as you want! 👀
+        </p>
+
+
+        <!-- =================================================
+             DATE ACTIVITY OPTIONS
+             
+             These are checkboxes, so she can choose
+             multiple activities.
+
+             JavaScript can later be used to remember
+             exactly what she selected.
+             ================================================= -->
+
+        <div class="activity-options">
+
+
+            <!-- SHOPPING -->
+
+            <label class="activity-option">
+
+                <input
+                    type="checkbox"
+                    name="activity"
+                    value="shopping"
+                >
+
+                🛍️
+                <span>Go Shopping</span>
+
+            </label>
+
+
+            <!-- GAMING -->
+
+            <label class="activity-option">
+
+                <input
+                    type="checkbox"
+                    name="activity"
+                    value="gaming"
+                >
+
+                🎮
+                <span>Play Games Together</span>
+
+            </label>
+
+
+            <!-- MOVIE -->
+
+            <label class="activity-option">
+
+                <input
+                    type="checkbox"
+                    name="activity"
+                    value="movie"
+                >
+
+                🎬
+                <span>Watch a Movie</span>
+
+            </label>
+
+
+            <!-- FOOD -->
+
+            <label class="activity-option">
+
+                <input
+                    type="checkbox"
+                    name="activity"
+                    value="food"
+                >
+
+                🍕
+                <span>Go Out For Food</span>
+
+            </label>
+
+
+            <!-- CAFE -->
+
+            <label class="activity-option">
+
+                <input
+                    type="checkbox"
+                    name="activity"
+                    value="cafe"
+                >
+
+                ☕
+                <span>Visit a Cute Café</span>
+
+            </label>
+
+
+            <!-- WALK -->
+
+            <label class="activity-option">
+
+                <input
+                    type="checkbox"
+                    name="activity"
+                    value="walk"
+                >
+
+                🌸
+                <span>Go For a Little Walk</span>
+
+            </label>
+
+
+            <!-- YOU DECIDE -->
+
+            <label class="activity-option">
+
+                <input
+                    type="checkbox"
+                    name="activity"
+                    value="you-decide"
+                >
+
+                🎀
+                <span>You Decide! Surprise Me 💕</span>
+
+            </label>
+
+
+        </div>
+
+
+        <!-- =================================================
+             CONFIRM BUTTON
+
+             IMPORTANT:
+
+             This is an <a> tag, NOT a <button>.
+
+             Clicking it will take the user directly
+             to third.html.
+
+             The CSS class "confirm-button" will allow
+             us to make this link look like a cute button.
+
+             Flow:
+
+             second.html
+                   ↓
+             Confirm 💕
+                   ↓
+             third.html
+             ================================================= -->
+
+        <div class="confirm-container">
+
+            <a
+                href="third.html"
+                class="confirm-button"
+            >
+                This Sounds Perfect! 💕
+            </a>
+
+        </div>
+
+
+        <!-- =================================================
+             OPTIONAL LITTLE MESSAGE
+
+             Just for the cute aesthetic.
+             ================================================= -->
+
+        <p class="tiny-message">
+            Whatever we do, I'll just be happy to be with you. 🥺❤️
+        </p>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         EXTERNAL JAVASCRIPT
+         
+         Your script.js is connected here.
+
+         We don't need JavaScript for the Confirm link yet.
+         The <a> tag handles the navigation.
+
+         Later JavaScript can be used to:
+         - Store her selected activities
+         - Make options animate
+         - Prevent confirmation without selecting anything
+         - Send her choices to the next page
+         ===================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
