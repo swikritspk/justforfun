@@ -122,18 +122,31 @@ function initValentineButtons() {
     function activateDodge() {
         dodgeActive = true;
 
-        // Lock in the button's current on-screen position before
-        // switching to fixed positioning, so it doesn't jump.
+        // Lock in the button's current on-screen position BEFORE we
+        // touch anything else, using viewport-relative coordinates.
         const rect = noBtn.getBoundingClientRect();
+
+        // IMPORTANT: .card has a CSS animation (transform), and any
+        // ancestor with a transform becomes the positioning context
+        // for position:fixed children — NOT the real viewport. That
+        // was why the button flew off and "disappeared". Moving the
+        // button to be a direct child of <body> fixes it for good.
+        document.body.appendChild(noBtn);
+
         noBtn.style.position = "fixed";
         noBtn.style.left = `${rect.left}px`;
         noBtn.style.top = `${rect.top}px`;
         noBtn.style.margin = "0";
-        noBtn.style.zIndex = "50";
+        noBtn.style.zIndex = "999";
+        noBtn.style.transition = "left 0.25s ease, top 0.25s ease";
 
         document.addEventListener("mousemove", handleDodge);
         // Mobile: a tap counts as an "approach", so dodge on touch too
         noBtn.addEventListener("touchstart", handleTouchDodge, { passive: false });
+
+        // Keep the button wandering on its own, even if the cursor
+        // never gets close — this is what makes it "run around".
+        setInterval(wander, 1400);
     }
 
     function handleDodge(e) {
@@ -153,18 +166,21 @@ function initValentineButtons() {
         const centerY = rect.top + rect.height / 2;
         const distance = Math.hypot(x - centerX, y - centerY);
 
-        if (forceMove || distance < 110) {
+        if (forceMove || distance < 140) {
             moveButtonAway();
         }
     }
 
+    // Random hop, used for both "cursor got close" and "just wandering"
     function moveButtonAway() {
         const padding = 16;
-        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
-        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+        const width = noBtn.offsetWidth || 90;
+        const height = noBtn.offsetHeight || 45;
+        const maxX = Math.max(padding, window.innerWidth - width - padding);
+        const maxY = Math.max(padding, window.innerHeight - height - padding);
 
-        noBtn.style.left = `${Math.max(padding, Math.random() * maxX)}px`;
-        noBtn.style.top = `${Math.max(padding, Math.random() * maxY)}px`;
+        noBtn.style.left = `${padding + Math.random() * (maxX - padding)}px`;
+        noBtn.style.top = `${padding + Math.random() * (maxY - padding)}px`;
 
         // The "yes" button keeps growing, just a little, every time
         // she tries to say no. Capped so it stays cute, not chaotic.
@@ -173,6 +189,20 @@ function initValentineButtons() {
 
         responseMessage.textContent =
             dodgeMessages[Math.floor(Math.random() * dodgeMessages.length)];
+    }
+
+    // Gentle random wandering hop, independent of the cursor
+    function wander() {
+        if (!dodgeActive) return;
+
+        const padding = 16;
+        const width = noBtn.offsetWidth || 90;
+        const height = noBtn.offsetHeight || 45;
+        const maxX = Math.max(padding, window.innerWidth - width - padding);
+        const maxY = Math.max(padding, window.innerHeight - height - padding);
+
+        noBtn.style.left = `${padding + Math.random() * (maxX - padding)}px`;
+        noBtn.style.top = `${padding + Math.random() * (maxY - padding)}px`;
     }
 }
 
