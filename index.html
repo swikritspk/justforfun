@@ -2,69 +2,17 @@
 <html lang="en">
 
 <head>
-
-    <!-- Makes sure the page supports emojis and special characters -->
     <meta charset="UTF-8">
-
-    <!-- Makes the website look good on phones as well -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Text shown on the browser tab -->
     <title>A Little Question For You ❤️</title>
-
-
-    <!-- =====================================================
-         EXTERNAL CSS
-         =====================================================
-
-         Your CSS file is called style.css.
-
-         We connect it to this HTML file using <link>.
-
-         We will write the actual styling in style.css later.
-    -->
-
     <link rel="stylesheet" href="style.css">
 
 </head>
 
 
-<body>
+<body class="theme-pink">
 
-    <!-- =====================================================
-         MAIN VALENTINE CONTAINER
-         =====================================================
-
-         Everything for the first page goes inside this
-         container.
-
-         CSS can later be used to:
-         - Make the background pink
-         - Center everything
-         - Add hearts
-         - Add animations
-         - Make the buttons cute
-    -->
-
-    <main class="valentine-container">
-
-
-        <!-- =================================================
-             CUTE GIF SECTION
-             =================================================
-
-             Replace the src below with the path/name of
-             your actual GIF.
-
-             For example, if you create a folder called
-             "gifs" and put cute.gif inside it:
-
-             src="gifs/cute.gif"
-
-             You can also use an online GIF URL.
-
-             The <img> tag displays an image/GIF.
-        -->
+    <main class="valentine-container card">
 
         <div class="gif-container">
 
@@ -77,14 +25,10 @@
         </div>
 
 
-        <!-- =================================================
-             MAIN QUESTION
-             ================================================= -->
-
         <h1>Will You Be My Valentine? ❤️</h1>
 
 
-        <!-- A small romantic message -->
+      
         <p class="message">
             I have a very important question to ask you... 🥺💕
         </p>
@@ -93,60 +37,10 @@
             Will you go on a date with me? 🌸
         </p>
 
-
-        <!-- =================================================
-             BUTTON SECTION
-             ================================================= -->
-
         <div class="button-container">
 
 
-            <!-- =================================================
-                 YES BUTTON
-
-                 IMPORTANT:
-
-                 We are using an <a> tag here instead of
-                 JavaScript.
-
-                 href="second.html" means:
-
-                 "When this link is clicked, open
-                 second.html."
-
-                 So the flow is:
-
-                 index.html
-                      ↓
-                  YES ❤️
-                      ↓
-                 second.html
-
-                 This is the basic anchor-tag concept
-                 you wanted to learn.
-
-                 CSS can later make this <a> look like
-                 a beautiful button.
-            ================================================== -->
-
             <a href="second.html" id="yesBtn">Yes! ❤️</a>
-            </a>
-
-
-            <!-- =================================================
-                 NO BUTTON
-<button id="yesBtn">Yes ❤️</button>
-                 For now this is only a normal button.
-
-                 Later, JavaScript in script.js can make it:
-
-                 - Change position
-                 - Move away when she tries to click it
-                 - Change the text
-                 - Increase the size of the Yes button
-                 - Display messages such as
-                   "Please think again 🥺"
-            ================================================== -->
 
             <button class="no-button" id="no-button" type="button">
                 No 😭
@@ -155,50 +49,12 @@
         </div>
 
 
-        <!-- =================================================
-             OPTIONAL MESSAGE AREA
-
-             JavaScript can later change the text here when
-             she presses the No button.
-
-             For example:
-
-             "Please think again 🥺"
-
-             "Are you sure? 😭"
-
-             "Really? Think again! 💔"
-
-             etc.
-        ================================================== -->
-
         <p id="response-message" class="response-message">
             
         </p>
 
 
     </main>
-
-
-    <!-- =====================================================
-         EXTERNAL JAVASCRIPT
-         =====================================================
-
-         Your JavaScript file is called script.js.
-
-         We don't need JavaScript for the Yes button because
-         the <a> tag already takes us to second.html.
-
-         Later, script.js can control the No button.
-
-         Example future behavior:
-
-         NO → "Please think again 🥺"
-         NO → "Are you sure? 😭"
-         NO → "One more chance? 💕"
-         NO → button starts moving
-         etc.
-    -->
 
     <script src="script.js"></script>
 

@@ -1,43 +1,407 @@
 /* =====================================================
-   CENTER THE WHOLE VALENTINE CONTENT
+   FONT
    ===================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
+
+
+/* =====================================================
+   RESET
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    /* Remove the browser's default margin */
     margin: 0;
-
-    /* Make the body occupy the entire screen */
     min-height: 100vh;
-
-    /* Use Flexbox to position the content */
     display: flex;
-
-    /* Center horizontally */
     justify-content: center;
-
-    /* Center vertically */
     align-items: center;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+    padding: 30px 15px;
+}
+
+h1, h2, p {
+    margin: 0 0 10px 0;
 }
 
 
 /* =====================================================
-   VALENTINE CONTAINER
+   PAGE THEMES
+   Each page has a body class (theme-pink / theme-blue /
+   theme-orange / theme-green) that controls the
+   background gradient, the accent color used on buttons,
+   and the color of the floating bubbles (set in script.js).
    ===================================================== */
 
-.valentine-container {
-
-    /* Center the text inside the container */
-    text-align: center;
-
+.theme-pink {
+    --bg-1: #ffd1e6;
+    --bg-2: #ffeef5;
+    --accent: #ff5c8a;
+    --accent-dark: #e13f6d;
 }
-#noMessage {
-    margin-top: 10px;
-    font-size: 18px;
-    text-align: center;
+
+.theme-blue {
+    --bg-1: #cfe8ff;
+    --bg-2: #eaf6ff;
+    --accent: #4da3e0;
+    --accent-dark: #2f80c0;
 }
-#yesBtn {
+
+.theme-orange {
+    --bg-1: #ffdcb0;
+    --bg-2: #fff3e2;
+    --accent: #ff9d4d;
+    --accent-dark: #e07c25;
+}
+
+.theme-green {
+    --bg-1: #c9f5d6;
+    --bg-2: #ecfff3;
+    --accent: #45c079;
+    --accent-dark: #2a9c5c;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+    background-attachment: fixed;
+}
+
+
+/* =====================================================
+   FLOATING BUBBLES (created by script.js)
+   ===================================================== */
+
+.bubble-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -80px;
+    border-radius: 50%;
+    opacity: 0;
+    animation-name: floatUp;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+    filter: blur(0.4px);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-55vh) translateX(18px);
+    }
+    100% {
+        transform: translateY(-115vh) translateX(-18px);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   MAIN CARD
+   Shared "glassy" card look used by every page container
+   (index, second, third, forth all get class="card").
+   ===================================================== */
+
+.card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 30px;
+    padding: 40px 32px;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    animation: fadeInUp 0.7s ease both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   GIF STYLING
+   ===================================================== */
+
+.gif-container {
+    margin-bottom: 15px;
+}
+
+.cute-gif {
+    width: 190px;
+    max-width: 60%;
+    height: auto;
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+    border: 4px solid #fff;
+}
+
+
+/* =====================================================
+   TEXT
+   ===================================================== */
+
+h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    line-height: 1.3;
+}
+
+.message {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.tiny-message {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #777;
+    font-style: italic;
+}
+
+
+/* =====================================================
+   BUTTONS (shared base look)
+   ===================================================== */
+
+#yesBtn,
+.no-button,
+.confirm-button,
+.secondary-button,
+#see-ya-button {
     display: inline-block;
-    padding: 12px 25px;
-    border-radius: 25px;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
     text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Primary "yes" style buttons */
+#yesBtn,
+.confirm-button,
+#see-ya-button {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+}
+
+#yesBtn:hover,
+.confirm-button:hover,
+#see-ya-button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 18px var(--accent), 0 0 36px var(--accent);
+}
+
+/* Secondary / "no" style buttons */
+.no-button,
+.secondary-button {
+    background: #ffffff;
+    color: var(--accent-dark);
+    border: 2px solid var(--accent);
+}
+
+.no-button:hover,
+.secondary-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 14px var(--accent);
+}
+
+.no-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.response-message {
+    margin-top: 16px;
+    min-height: 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+
+/* =====================================================
+   ACTIVITY OPTIONS (second.html)
+   ===================================================== */
+
+.activity-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.activity-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.activity-option:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.activity-option.selected {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-dark);
+}
+
+.activity-option input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.confirm-container {
+    margin-top: 20px;
+}
+
+
+/* =====================================================
+   DATE PLANNING FORM (third.html)
+   ===================================================== */
+
+.date-section,
+.time-section,
+.location-section,
+.extra-activity-section,
+.chat-section {
+    text-align: left;
+    margin: 14px 0;
+}
+
+.date-section label,
+.time-section label,
+.location-section label,
+.extra-activity-section label,
+.chat-section label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--accent-dark);
+}
+
+input[type="date"],
+input[type="time"],
+input[type="text"],
+textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 14px;
+    border-radius: 15px;
+    border: 2px solid #eee;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+}
+
+textarea {
+    resize: vertical;
+}
+
+
+/* =====================================================
+   FINAL SUMMARY (forth.html)
+   ===================================================== */
+
+.date-details {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin: 20px 0;
+}
+
+.date-details p {
+    margin: 8px 0;
+    font-size: 0.92rem;
+    color: #444;
+}
+
+#final-message.card {
+    display: none;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 480px) {
+    .card {
+        padding: 30px 22px;
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .activity-options {
+        grid-template-columns: 1fr;
+    }
 }

@@ -1,26 +1,25 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Our Date 💕</title>
 
-    <!-- External CSS will be added later -->
-    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="theme-green">
 
     <main>
 
         <!-- Final Date Summary -->
-        <section id="date-summary">
+        <section id="date-summary" class="card">
 
             <h1>And we have a date! 💕</h1>
 
-            <p>
+            <p class="message">
                 Look at everything you've planned for us 🥰
             </p>
 
@@ -47,6 +46,11 @@
                 </p>
 
                 <p>
+                    <strong>Anything else:</strong>
+                    <span id="extra">Loading...</span>
+                </p>
+
+                <p>
                     <strong>Your message:</strong>
                 </p>
 
@@ -56,50 +60,50 @@
 
             </div>
 
-            <p>
+            <p class="message">
                 Everything's all planned now.
                 All that's left is to wait for our day to come... 💗
             </p>
 
 
             <!-- Choose Again -->
-            <section>
+            <div class="button-container">
 
-                <h2>Wanna choose again? 👀</h2>
-
-                <button onclick="window.location.href='second.html'">
+                <button class="secondary-button" data-href="second.html" type="button">
                     Activities 🔄
                 </button>
 
-                <button onclick="window.location.href='third.html'">
+                <button class="secondary-button" data-href="third.html" type="button">
                     Venue 🔄
                 </button>
 
-            </section>
+            </div>
 
 
             <!-- Final Button -->
-            <button id="see-ya-button" onclick="showFinalMessage()">
-                See yaa! 💕
-            </button>
+            <div class="confirm-container">
+                <button id="see-ya-button" type="button">
+                    See yaa! 💕
+                </button>
+            </div>
 
         </section>
 
 
         <!-- Final Message -->
-        <section id="final-message" style="display: none;">
+        <section id="final-message" class="card">
 
             <h1>Okayy, it's a date! 💕</h1>
 
-            <p>
+            <p class="message">
                 I'm really excited for our day to come. 🥰
             </p>
 
-            <p>
+            <p class="message">
                 Until then, take care of yourself, okay?
             </p>
 
-            <p>
+            <p class="message">
                 I can't wait to spend that day with you. ❤️
             </p>
 
@@ -109,38 +113,8 @@
 
     </main>
 
-
-    <script>
-
-        // Retrieve saved selections from previous pages
-
-        document.getElementById("activity").textContent =
-            localStorage.getItem("activity") || "Not selected";
-
-        document.getElementById("venue").textContent =
-            localStorage.getItem("venue") || "Not selected";
-
-        document.getElementById("date").textContent =
-            localStorage.getItem("date") || "Not selected";
-
-        document.getElementById("time").textContent =
-            localStorage.getItem("time") || "Not selected";
-
-        document.getElementById("message").textContent =
-            localStorage.getItem("message") || "No message";
-
-
-        // Final "See yaa!" button
-
-        function showFinalMessage() {
-
-            document.getElementById("date-summary").style.display = "none";
-            document.getElementById("final-message").style.display = "block";
-
-        }
-
-    </script>
+    <script src="script.js"></script>
 
 </body>
+
 </html>
-```
